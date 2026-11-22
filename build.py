@@ -1134,6 +1134,8 @@ TEX_SPECIAL = {'\\': '\\textbackslash{}', '&': '\\&', '%': '\\%', '#': '\\#', '_
 TEX_SUP = dict(zip('\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b\u207a\u207f\u1d40', '0123456789-+nT'))
 TEX_SUB = dict(zip('\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u1d62\u2c7c\u2099\u2096\u209c', '0123456789ijnkt'))
 TEX_SUB['\u2097'] = '\\ell '
+TEX_SUP.update({'\u1d47': 'b', '\u1d4d': 'g', '\u1d4f': 'k', '\u1d48': 'd'})
+TEX_SUB.update({'\u208b': '-', '\u208a': '+'})
 TEX_ACCENT = {'\u0302': 'hat', '\u0304': 'bar', '\u0305': 'bar', '\u0303': 'tilde', '\u0307': 'dot', '\u0308': 'ddot', '\u030c': 'check',
               '\u0301': 'acute', '\u0300': 'grave'}
 TEX_GREEK_CAPS = ('gamma', 'delta', 'theta', 'lambda', 'xi', 'pi', 'sigma', 'upsilon', 'phi', 'psi', 'omega')
