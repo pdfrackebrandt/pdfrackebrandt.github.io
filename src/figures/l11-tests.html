@@ -1,0 +1,23 @@
+<figure class="nfig" data-nfig="l11-tests">
+  <div class="fig-controls nfig-bar">
+    <div class="nfig-seg" role="group" aria-label="Test shown">
+      <button type="button" class="nfig-opt" data-test="haus" aria-pressed="true">Hausman</button>
+      <button type="button" class="nfig-opt" data-test="sarg" aria-pressed="false">Sargan, L = 2</button>
+      <button type="button" class="nfig-opt" data-test="sarg1" aria-pressed="false">Sargan, L = 1</button>
+    </div>
+    <button type="button" class="btn nfig-new">New draws</button>
+  </div>
+  <div class="nfig-sliders">
+    <label class="nfig-range"><span class="nfig-name">endogeneity ρ</span><input type="range" min="0" max="0.9" step="0.05" value="0.3" data-k="rho"><span class="nfig-val" aria-hidden="true">0.30</span></label>
+    <label class="nfig-range"><span class="nfig-name">first stage θ</span><input type="range" min="0" max="1" step="0.05" value="0.5" data-k="theta"><span class="nfig-val" aria-hidden="true">0.50</span></label>
+    <label class="nfig-range is-off"><span class="nfig-name">invalidity γ</span><input type="range" min="0" max="0.4" step="0.02" value="0.2" data-k="gamma" disabled><span class="nfig-val" aria-hidden="true">0.20</span></label>
+    <label class="nfig-range"><span class="nfig-name">sample size N</span><input type="range" min="0" max="5" step="1" value="2" data-k="n"><span class="nfig-val" aria-hidden="true">200</span></label>
+  </div>
+  <svg class="nfig-plot nfig-drag" viewBox="0 0 520 360" role="img" aria-label="Two panels over one horizontal axis, from 4000 simulated samples at each point of the axis. For the Hausman test the axis is rho, the correlation between u and the first stage error r, so x is endogenous when rho is above 0. The top panel plots the percent of samples in which the Hausman statistic h exceeds 3.841, the 5 percent critical value of chi squared with 1 degree of freedom: about 5 percent at rho equal to 0, then rising with rho towards 100 percent, and flat near 0 when the first stage coefficient theta is small. The bottom panel plots the median OLS and 2SLS estimates of beta equal to 1: OLS rises with rho while 2SLS stays near 1, and h measures that gap. For the Sargan test the axis is gamma, the correlation between the second instrument z2 and u. The top panel plots the percent of samples in which J exceeds 3.841: about 5 percent at gamma equal to 0, rising with gamma. The bottom panel plots the median 2SLS estimate with both instruments and the slopes from z1 alone and from z2 alone, which drift apart as gamma grows. With one instrument J is 0 in every sample and never rejects. A dashed line marks the nominal 5 percent level and a dashed line the true beta; a dot marks the current slider value."></svg>
+  <p class="fig-note nfig-read" aria-live="polite">Hausman, L = K = 1   ρ = 0.30   θ = 0.50   N = 200
+h &gt; 3.841 in 44.7% of 4000 samples   at ρ = 0: 4.0%
+mean h 3.93 against E[χ²<sub>1</sub>] = 1   critical value χ²<sub>1, 0.95</sub> = 3.841
+median <span class="l11t-hat">β</span> 1.238   <span class="l11t-hat">β</span><sub>2SLS</sub> 1.003   gap 0.235   β = 1
+denominator ≤ 0 in 0 of 4000 samples</p>
+  <figcaption>Each point is 4000 samples of y = xβ + u with β = 1, Var(u) = 1 and no intercept, where x = θz + r with Corr(u, r) = ρ for Hausman, and x = θz₁ + θz₂ + r with Corr(z₂, u) = γ for Sargan. Drag ρ or γ, or across the plot: rejections start near 5% under H₀ and rise with the violation, slowly for Hausman when θ is small, and never for Sargan with one instrument.</figcaption>
+</figure>

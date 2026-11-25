@@ -1,0 +1,17 @@
+<figure class="nfig" data-nfig="l11-many">
+  <div class="fig-controls nfig-bar">
+    <div class="nfig-sliders">
+      <label class="nfig-range"><span class="nfig-name">instruments L</span><input type="range" min="1" max="50" step="1" value="10" data-k="l"><span class="nfig-val" aria-hidden="true">10</span></label>
+      <label class="nfig-range"><span class="nfig-name">first stage θ₁</span><input type="range" min="0" max="1" step="0.05" value="0.5" data-k="theta"><span class="nfig-val" aria-hidden="true">0.50</span></label>
+      <label class="nfig-range"><span class="nfig-name">endogeneity ρ</span><input type="range" min="0" max="0.95" step="0.05" value="0.6" data-k="rho"><span class="nfig-val" aria-hidden="true">0.60</span></label>
+    </div>
+    <button type="button" class="btn nfig-new">New draws</button>
+  </div>
+  <svg class="nfig-plot" viewBox="0 0 520 420" role="img" aria-label="Top panel: the 2SLS estimate of beta against the number of instruments L, from 1 to N = 50, over 4000 simulated samples of y = x beta + u with beta = 1 and x = z1 theta1 + r, where only z1 is relevant and the other L minus 1 instruments are pure noise, all valid. A blue line is the median and a shaded blue band the middle half of the estimates. A grey dashed line marks beta = 1, a red dotted line the OLS limit beta + rho over theta1 squared plus 1, and a purple dashed curve the ratio of expectations beta + rho L over N theta1 squared + L. As L grows the median climbs from near beta to the OLS limit and meets OLS exactly at L = N. Bottom panel: the mean first stage R squared of x on the L instruments, rising to 1 at L = N. A vertical guide and dots mark the current L."></svg>
+  <p class="fig-note nfig-read" aria-live="polite">L = 10   N = 50   θ₁ = 0.50   ρ = 0.60   Nθ₁² = 12.5
+first stage   mean R² 0.354   median F 2.19
+2SLS   median 1.263   IQR 0.254
+guide  β + ρL ÷ (Nθ₁² + L) = 1.267
+OLS    limit β + ρ ÷ (θ₁² + 1) = 1.480   median 1.483</p>
+  <figcaption>Each of 4000 samples of N = 50 has x = z₁θ₁ + r and y = xβ + u with β = 1 and Corr(u, r) = ρ, and fits 2SLS on z₁ plus L − 1 valid instruments of pure noise. Drag L towards N: the first stage R² climbs to 1 and the 2SLS median moves from near β to the OLS limit, roughly along the purple guide β + ρL ÷ (Nθ₁² + L), and reaches it exactly at L = N, where x̂ = x.</figcaption>
+</figure>

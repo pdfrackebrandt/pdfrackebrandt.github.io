@@ -1,0 +1,14 @@
+<figure class="nfig" data-nfig="l11-ar">
+  <div class="fig-controls nfig-bar">
+    <div class="nfig-sliders">
+      <label class="nfig-range"><span class="nfig-name">first stage θ₁</span><input type="range" min="0" max="1.2" step="0.01" value="0.1" data-k="theta"><span class="nfig-val" aria-hidden="true">0.10</span></label>
+      <label class="nfig-range"><span class="nfig-name">endogeneity ρ</span><input type="range" min="0" max="0.95" step="0.05" value="0.9" data-k="rho"><span class="nfig-val" aria-hidden="true">0.90</span></label>
+    </div>
+    <button type="button" class="btn nfig-new">New draws</button>
+  </div>
+  <svg class="nfig-plot" viewBox="0 0 520 440" role="img" aria-label="Two panels from 10000 simulated samples of N = 100 with y = x2 beta2 + u, x2 = z1 theta1 + r and correlation rho between u and r, testing H0: beta2 = beta2 zero at the 5% level. Top: the rejection rate when H0 is true, against the expected first stage F on a log scale from 1 to 150. The red curve, the usual 2SLS t test, rises far above the grey dashed 5% line as the instrument weakens when rho is large; the blue curve, the Anderson Rubin test, stays flat at 5%. A dotted line marks F = 10. Bottom: the rejection rate against the true beta2 minus beta2 zero at the current theta1. The blue Anderson Rubin power curve is 5% at zero and rises on both sides, slowly when the instrument is weak and not at all at theta1 = 0. Guides and dots mark the current theta1 and the alternative beta2 minus beta2 zero = 1."></svg>
+  <p class="fig-note nfig-read" aria-live="polite">θ₁ = 0.10   ρ = 0.90   N = 100   Nθ₁² = 1.00   E[F] = 2.04
+H₀ true, rejected:   t test 16.8%   Anderson Rubin 5.2%
+β₂ − β₂⁰ = 1, rejected:   Anderson Rubin 8.5%   t test 43.6%</p>
+  <figcaption>Each of 10000 samples of N = 100 has x₂ = z₁θ₁ + r and y = x₂β₂ + u with Corr(u, r) = ρ; the 2SLS t test compares t with 1.96, and the Anderson Rubin test compares the t statistic of y − β₂⁰x₂ on z₁ with t₉₉. Drag θ₁ towards 0 at ρ = 0.9: the t test rejects a true H₀ far more often than 5% while Anderson Rubin stays at 5%, up to a Monte Carlo error of about 0.4 points, and below, its power fades until the curve is flat at θ₁ = 0.</figcaption>
+</figure>
