@@ -18,14 +18,14 @@
         <table>
           <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><td>Network Goods, development package (not held out)</td><td>Reproduced all 492 numbers compared, with 0 mismatches. The rerun took 54 s.</td></tr>
+            <tr><td>Network Goods, development package<br>(not held out)</td><td>Reproduced all 492 numbers compared, with 0 mismatches. The rerun took 54 s.</td></tr>
             <tr><td>Held out code batch, 40 finished papers</td><td>0 fully replicated: 11 partial, 2 failed, 27 could not run.</td></tr>
             <tr><td>Lean, 195 claims from 42 arXiv econ.TH papers</td><td>0 proved so far.</td></tr>
           </tbody>
         </table>
       </div>
       <p>The Network Goods package was used while building the tool. It shows that the pipeline works on a real paper, but it does not measure accuracy on new papers.</p>
-      <p>Most of the 27 that could not run were missing data or code. Others failed on setup, for example R packages that exist only on GitHub or need system libraries, or ran out of time or memory. Labels are automatic.</p>
+      <p>A diagnosis of one held out batch (b3) found that most of its could not run cases were environment and installation failures, such as R packages that exist only on GitHub or need system libraries. One package did not ship its data, and two hit the script time limit. Labels are automatic.</p>
       <p>The Lean result is a limitation. The hard part is turning economics prose into Lean statements that say what the paper says. Only 2 of the 195 claims got a faithful statement, and neither was proved.</p>
 
       <h2 id="try">How to try it</h2>
