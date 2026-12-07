@@ -579,7 +579,7 @@ def tool_source(t):
 
 
 # folders of the site itself: a tool's forwarding page may not take one of their names
-RESERVED = {'assets', 'content', 'data', 'notes', 'papers', 'src', 'tools'}
+RESERVED = {'assets', 'content', 'data', 'kanchay', 'notes', 'papers', 'src', 'tools'}
 
 
 def tool_card(t):
@@ -1483,6 +1483,29 @@ def build_forward(t):
 ''' % (url, url, escape(t['name']), url, escape(t['name']))
 
 
+def build_kanchay():
+    """rackebrandt.pe/kanchay/: a page of its own for Kanchay, from src/pages/kanchay.html (an article in the same
+    markup as a paper page). Public and indexable, unlike the sealed paper pages."""
+    article = open(os.path.join(ROOT, 'src', 'pages', 'kanchay.html'), encoding='utf-8').read().rstrip()
+    desc = "Kanchay checks a paper's maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it."
+    h = head('Kanchay \u00b7 ' + SITE['name'], desc, BASE + '/kanchay/')
+    anchor = '<link rel="stylesheet" href="/assets/site.css?v=%s">' % version('assets/site.css')
+    assert anchor in h
+    h = h.replace(anchor, anchor + '\n<link rel="stylesheet" href="/assets/kanchay.css?v=%s">' % version('assets/kanchay.css'), 1)
+    return h + """
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="page-top"><a class="back" href="/#tools">&larr; {name}</a></header>
+  <main id="main">
+  {article}
+  </main>
+</div>
+</body>
+</html>
+""".format(name=escape(SITE['name']), article=article)
+
+
 def build_llms():
     lines = ['# %s' % SITE['name'], '', '> %s' % SITE['description'], '']
     for b in SITE['bio']:
@@ -1554,7 +1577,9 @@ def main():
     if PASSWORD:
         json.dump(LOCK, open(LOCK_PATH, 'w', encoding='utf-8'), indent=1, sort_keys=True)
         write_rikuy_downloads()
-    urls = [BASE + '/']
+    urls = [BASE + '/', BASE + '/kanchay/']
+    os.makedirs(os.path.join(ROOT, 'kanchay'), exist_ok=True)
+    open(os.path.join(ROOT, 'kanchay', 'index.html'), 'w', encoding='utf-8').write(build_kanchay())
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % (
         '\n'.join('  <url><loc>%s</loc></url>' % u for u in urls))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

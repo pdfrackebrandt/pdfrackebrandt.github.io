@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at/count.v5.js; style-src 'self'; img-src 'self' data: https://pedrofrackebrandt.goatcounter.com; connect-src 'self' https://pedrofrackebrandt.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kanchay · Pedro F. Rackebrandt</title>
+<meta name="description" content="Kanchay checks a paper&#x27;s maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it.">
+<link rel="canonical" href="https://rackebrandt.pe/kanchay/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Kanchay · Pedro F. Rackebrandt">
+<meta property="og:description" content="Kanchay checks a paper&#x27;s maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it.">
+<meta property="og:url" content="https://rackebrandt.pe/kanchay/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rackebrandt.pe/assets/portrait.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text summary for AI agents">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v=55f3d6d9"></script>
+<link rel="stylesheet" href="/assets/site.css?v=d854acce">
+<link rel="stylesheet" href="/assets/kanchay.css?v=c1c786a4">
+<script src="/assets/site.js?v=e96b552d" defer></script>
+<script data-goatcounter="https://pedrofrackebrandt.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="page-top"><a class="back" href="/#tools">&larr; Pedro F. Rackebrandt</a></header>
+  <main id="main">
+  <article class="paper-page kanchay-page">
+    <header class="paper-header">
+      <p class="eyebrow">Research tool</p>
+      <h1>Kanchay</h1>
+      <p class="lede">Kanchay takes a research paper and its replication package. It checks the paper's maths by writing the claims in Lean 4, and it reruns the authors' code to compare the regenerated numbers with the outputs they shipped. It returns a verdict for each check, with the logs.</p>
+      <p class="page-actions"><a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">Code on GitHub</a><span aria-hidden="true">&middot;</span><a href="#results">Results</a><span aria-hidden="true">&middot;</span><a href="#try">How to try it</a></p>
+    </header>
+    <div class="explainer">
+      <h2 id="does">What it does</h2>
+      <ul>
+        <li><strong>Maths in Lean.</strong> It picks out the theorems and propositions, writes them as Lean 4 statements with Mathlib, and tries to prove them. A proof only counts if the Lean statement is also judged faithful to what the paper says.</li>
+        <li><strong>Code reruns.</strong> It reruns the replication package (R or Python) in a sandbox with no network, then compares every regenerated number with the authors' shipped outputs. It then changes the data (shuffling rows, rescaling units, planting a known effect) to catch outputs that do not depend on the data at all.</li>
+        <li><strong>Output.</strong> A verdict for the code (reproduced, partial, failed or could not run), a status for the Lean check, and the logs. A small HTTP API takes a paper and a package and returns the same result as JSON.</li>
+      </ul>
+
+      <h2 id="results">Results</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Network Goods, development package (not held out)</td><td>Reproduced all 492 numbers compared, with 0 mismatches. The rerun took 54 s.</td></tr>
+            <tr><td>Held out code batch, 40 finished papers</td><td>0 fully replicated: 11 partial, 2 failed, 27 could not run.</td></tr>
+            <tr><td>Lean, 195 claims from 42 arXiv econ.TH papers</td><td>0 proved so far.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The Network Goods package was used while building the tool. It shows that the pipeline works on a real paper, but it does not measure accuracy on new papers.</p>
+      <p>Most of the 27 that could not run were missing data or code. Others failed on setup, for example R packages that exist only on GitHub or need system libraries, or ran out of time or memory. Labels are automatic.</p>
+      <p>The Lean result is a limitation. The hard part is turning economics prose into Lean statements that say what the paper says. Only 2 of the 195 claims got a faithful statement, and neither was proved.</p>
+
+      <h2 id="try">How to try it</h2>
+      <p>The code is at <a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">github.com/pdfrackebrandt/kanchay</a>, under the Apache 2.0 licence.</p>
+      <p class="k-note">The repository is still private. Until it is made public, the GitHub link shows a 404 page.</p>
+      <p>The quickstart needs Linux with <code>python3</code>, <code>bubblewrap</code>, <code>prlimit</code> and <code>poppler-utils</code>. From the repository root, run:</p>
+      <pre class="bib">bash quickstart.sh</pre>
+      <p>It checks two small synthetic packages with known answers. One computes its table from the data and passes the data stress tests. The other writes a hard coded table: its numbers match its own output (6 compared, 0 mismatches), and the stress tests catch it because the outputs do not move when the data change.</p>
+      <p>For a real paper, run <code>verify/run.sh paper.pdf path/to/package out_dir</code>. R packages need R, and the Lean check needs Lean 4 with Mathlib. The integration guide in the repository describes the HTTP API.</p>
+    </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>
