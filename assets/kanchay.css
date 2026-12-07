@@ -8,5 +8,4 @@
 .kanchay-page .table td:first-child{color:var(--ink);font-weight:500;width:36%;padding-right:20px}
 .kanchay-page .explainer h2:first-child{margin-top:0}
 .kanchay-page pre.bib{overflow-x:auto;white-space:pre}
-.kanchay-page .k-note{font-size:var(--step--1);color:var(--muted)}
 .kanchay-page .table td br{display:block}
