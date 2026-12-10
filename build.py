@@ -1492,6 +1492,12 @@ def build_kanchay():
     anchor = '<link rel="stylesheet" href="/assets/site.css?v=%s">' % version('assets/site.css')
     assert anchor in h
     h = h.replace(anchor, anchor + '\n<link rel="stylesheet" href="/assets/kanchay.css?v=%s">' % version('assets/kanchay.css'), 1)
+    # Kanchay's own icon in the tab, as on its Tools card
+    fav = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">'
+    assert fav in h
+    h = h.replace(fav, '<link rel="icon" href="/assets/tools/kanchay-32.png" sizes="32x32" type="image/png">\n'
+                       '<link rel="apple-touch-icon" href="/assets/tools/kanchay-180.png">', 1)
+    article = article.replace('<!--github-->', ICONS['github'])
     return h + """
 <body>
 <a class="skip" href="#main">Skip to content</a>

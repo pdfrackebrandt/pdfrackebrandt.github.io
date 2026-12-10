@@ -1,38 +1,71 @@
 <article class="paper-page kanchay-page">
-    <header class="paper-header">
-      <p class="eyebrow">Research tool</p>
-      <h1>Kanchay</h1>
+    <header class="k-hero">
+      <div class="k-title">
+        <img class="k-mark" src="/assets/tools/kanchay.png" width="76" height="76" alt="">
+        <div>
+          <p class="eyebrow k-eyebrow">Research tool &middot; Research preview</p>
+          <h1>Kanchay</h1>
+        </div>
+      </div>
       <p class="lede">Kanchay takes a research paper and its replication package. It checks the paper's maths by writing the claims in Lean 4, and it reruns the authors' code to compare the regenerated numbers with the outputs they shipped. It returns a verdict for each check, with the logs.</p>
-      <p class="page-actions"><a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">Code on GitHub</a><span aria-hidden="true">&middot;</span><a href="#results">Results</a><span aria-hidden="true">&middot;</span><a href="#try">How to try it</a></p>
+      <p class="k-actions"><a class="k-btn" href="https://github.com/pdfrackebrandt/kanchay" rel="noopener"><!--github-->Code on GitHub</a><a href="#results">Results</a><a href="#try">How to try it</a></p>
     </header>
     <div class="explainer">
       <h2 id="does">What it does</h2>
-      <ul>
-        <li><strong>Maths in Lean.</strong> It picks out the theorems and propositions, writes them as Lean 4 statements with Mathlib, and tries to prove them. A proof only counts if the Lean statement is also judged faithful to what the paper says.</li>
-        <li><strong>Code reruns.</strong> It reruns the replication package (R or Python) in a sandbox with no network, then compares every regenerated number with the authors' shipped outputs. It then changes the data (shuffling rows, rescaling units, planting a known effect) to catch outputs that do not depend on the data at all.</li>
-        <li><strong>Output.</strong> A verdict for the code (reproduced, partial, failed or could not run), a status for the Lean check, and the logs. A small HTTP API takes a paper and a package and returns the same result as JSON.</li>
-      </ul>
+      <div class="k-checks">
+        <section class="k-card">
+          <p class="k-label">Maths</p>
+          <h3>Claims in Lean</h3>
+          <p>It picks out the theorems and propositions, writes them as Lean 4 statements with Mathlib, and tries to prove them. A proof only counts if the Lean statement is also judged faithful to what the paper says.</p>
+        </section>
+        <section class="k-card">
+          <p class="k-label">Code</p>
+          <h3>Reruns, then stress tests</h3>
+          <p>It reruns the replication package (R or Python) in a sandbox with no network, then compares every regenerated number with the authors' shipped outputs. It then changes the data (shuffling rows, rescaling units, planting a known effect) to catch outputs that do not depend on the data at all.</p>
+        </section>
+      </div>
+      <p><strong>Output.</strong> A verdict for the code (reproduced, partial, failed or could not run), a status for the Lean check, and the logs. A small HTTP API takes a paper and a package and returns the same result as JSON.</p>
 
       <h2 id="results">Results</h2>
-      <div class="table">
-        <table>
-          <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><td>Network Goods, development package<br>(not held out)</td><td>Reproduced all 492 numbers compared, with 0 mismatches. The rerun took 54 s.</td></tr>
-            <tr><td>Held out code batch, 40 finished papers</td><td>0 fully replicated: 11 partial, 2 failed, 27 could not run.</td></tr>
-            <tr><td>Lean, 195 claims from 42 arXiv econ.TH papers</td><td>0 proved so far.</td></tr>
-          </tbody>
-        </table>
+      <div class="k-stats">
+        <section class="k-stat">
+          <p class="k-n">492<span class="k-of">/ 492</span></p>
+          <p class="k-what"><strong>Network Goods</strong>, development package (not held out): every number compared reproduced, 0 mismatches. The rerun took 54&nbsp;s.</p>
+        </section>
+        <section class="k-stat">
+          <p class="k-n">0<span class="k-of">/ 40</span></p>
+          <p class="k-what"><strong>Held out code batch</strong>, 40 finished papers, fully replicated.</p>
+          <div class="k-bar" role="img" aria-label="11 partial, 2 failed, 27 could not run">
+            <span class="k-seg k-partial"></span><span class="k-seg k-failed"></span><span class="k-seg k-norun"></span>
+          </div>
+          <ul class="k-legend">
+            <li><span class="k-dot k-partial"></span>11 partial</li>
+            <li><span class="k-dot k-failed"></span>2 failed</li>
+            <li><span class="k-dot k-norun"></span>27 could not run</li>
+          </ul>
+        </section>
+        <section class="k-stat">
+          <p class="k-n">0<span class="k-of">/ 195</span></p>
+          <p class="k-what"><strong>Lean</strong>, 195 claims from 42 arXiv econ.TH papers, proved so far.</p>
+        </section>
       </div>
       <p>The Network Goods package was used while building the tool. It shows that the pipeline works on a real paper, but it does not measure accuracy on new papers.</p>
       <p>A diagnosis of one held out batch (b3) found that most of its could not run cases were environment and installation failures, such as R packages that exist only on GitHub or need system libraries. One package did not ship its data, and two hit the script time limit. Labels are automatic.</p>
       <p>The Lean result is a limitation. The hard part is turning economics prose into Lean statements that say what the paper says. Only 2 of the 195 claims got a faithful statement, and neither was proved.</p>
 
       <h2 id="try">How to try it</h2>
-      <p>The code is at <a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">github.com/pdfrackebrandt/kanchay</a>, under the Apache 2.0 licence.</p>
-      <p>The quickstart needs Linux with <code>python3</code>, <code>bubblewrap</code>, <code>prlimit</code> and <code>poppler-utils</code>. From the repository root, run:</p>
-      <pre class="bib">bash quickstart.sh</pre>
-      <p>It checks two small synthetic packages with known answers. One computes its table from the data and passes the data stress tests. The other writes a hard coded table: its numbers match its own output (6 compared, 0 mismatches), and the stress tests catch it because the outputs do not move when the data change.</p>
-      <p>For a real paper, run <code>verify/run.sh paper.pdf path/to/package out_dir</code>. R packages need R, and the Lean check needs Lean 4 with Mathlib. The integration guide in the repository describes the HTTP API.</p>
+      <p>The code is at <a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">github.com/pdfrackebrandt/kanchay</a>, under the Apache 2.0 licence. The quickstart needs Linux with <code>python3</code>, <code>bubblewrap</code>, <code>prlimit</code> and <code>poppler-utils</code>.</p>
+      <ol class="k-steps">
+        <li>
+          <p>From the repository root, run:</p>
+          <pre class="bib">bash quickstart.sh</pre>
+          <p>It checks two small synthetic packages with known answers. One computes its table from the data and passes the data stress tests. The other writes a hard coded table: its numbers match its own output (6 compared, 0 mismatches), and the stress tests catch it because the outputs do not move when the data change.</p>
+        </li>
+        <li>
+          <p>For a real paper, run:</p>
+          <pre class="bib">verify/run.sh paper.pdf path/to/package out_dir</pre>
+          <p>R packages need R, and the Lean check needs Lean 4 with Mathlib. The integration guide in the repository describes the HTTP API.</p>
+        </li>
+      </ol>
     </div>
   </article>

@@ -1,11 +1,51 @@
-/* rackebrandt.pe/kanchay/: the page has no side figure, so it drops the paper page's right column and centres the text. */
-.kanchay-page{max-width:44rem;margin-inline:auto}
+/* rackebrandt.pe/kanchay/: the page has no side figure, so it drops the paper page's right column and centres
+   the text. Kanchay's colour is the site's purple, as on its icon's caret and its Tools card. */
+.kanchay-page{max-width:46rem;margin-inline:auto}
 @media (min-width:960px){
   .kanchay-page{display:flex;flex-direction:column}
   .kanchay-page > *{grid-column:auto}
 }
-.kanchay-page .table table{width:100%}
-.kanchay-page .table td:first-child{color:var(--ink);font-weight:500;width:36%;padding-right:20px}
-.kanchay-page .explainer h2:first-child{margin-top:0}
-.kanchay-page pre.bib{overflow-x:auto;white-space:pre}
-.kanchay-page .table td br{display:block}
+
+/* the head: the icon beside the name, then what it does, then the way in */
+.k-hero{display:flex;flex-direction:column;gap:18px}
+.k-title{display:flex;align-items:center;gap:18px}
+.k-mark{width:clamp(60px,12vw,76px);height:auto;border-radius:22%;flex:none}
+.k-eyebrow{color:var(--purple)}
+.kanchay-page .k-hero h1{font-size:clamp(2.4rem,7vw,3.4rem);line-height:1;margin-top:4px}
+.k-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:var(--step--1);margin:0}
+.k-actions a{display:inline-flex;align-items:center;gap:8px;min-height:40px;text-decoration:none;color:var(--link)}
+.k-actions a:hover{color:var(--purple)}
+.k-btn{padding:0 16px;border:1px solid color-mix(in srgb,var(--purple) 45%,transparent);border-radius:999px;color:var(--purple)!important}
+.k-btn:hover{background:color-mix(in srgb,var(--purple) 8%,transparent)}
+.k-btn svg{width:15px;height:15px;display:block}
+
+/* what it does: the two checks side by side */
+.kanchay-page .explainer h2:first-child{margin-top:4px}
+.k-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:14px}
+.k-card{border:1px solid var(--rule);border-radius:14px;padding:18px 20px 20px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.k-label{font-family:var(--f-mono);font-size:.72rem!important;letter-spacing:.07em;text-transform:uppercase;color:var(--purple)!important;margin:0}
+.k-card h3{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.2;margin:0 0 2px}
+.k-card p{margin:0}
+
+/* results: three numbers, the held out batch split in a bar */
+.k-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:14px}
+.k-stat{border:1px solid var(--rule);border-radius:14px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.k-n{font-family:var(--f-display);font-size:clamp(2.4rem,6vw,2.9rem)!important;line-height:1!important;color:var(--purple)!important;margin:0;font-variant-numeric:lining-nums tabular-nums}
+.k-of{font-size:.45em;color:var(--faint);margin-left:.3em}
+.k-what{margin:0;font-size:.875rem!important;line-height:1.6!important}
+.k-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;gap:2px;margin-top:2px}
+.k-seg{display:block;height:100%}
+.k-bar .k-partial{flex:11}.k-bar .k-failed{flex:2}.k-bar .k-norun{flex:27}
+.k-partial{background:var(--purple)}
+.k-failed{background:var(--signal)}
+.k-norun{background:var(--rule)}
+.k-legend{list-style:none;padding:0!important;margin:0;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:4px 14px!important}
+.k-legend li{font-size:.8125rem!important;line-height:1.5!important;color:var(--muted)!important;display:flex;align-items:center;gap:6px}
+.k-dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* how to try it: two numbered steps */
+.k-steps{counter-reset:k;list-style:none;padding:0!important;gap:16px!important}
+.k-steps > li{counter-increment:k;position:relative;padding-left:40px}
+.k-steps > li::before{content:counter(k);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--purple) 45%,transparent);color:var(--purple);font-family:var(--f-mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.k-steps p{margin:0}
+.kanchay-page pre.bib{overflow-x:auto;white-space:pre;margin:8px 0;padding:12px 14px;border-radius:10px;font-size:.8125rem}
