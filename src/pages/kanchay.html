@@ -33,8 +33,7 @@
           <p class="k-what"><strong>Network Goods</strong>, development package (not held out): every number compared reproduced, 0 mismatches. The rerun took 54&nbsp;s.</p>
         </section>
         <section class="k-stat">
-          <p class="k-n">0<span class="k-of">/ 40</span></p>
-          <p class="k-what"><strong>Held out code batch</strong>, 40 finished papers, fully replicated.</p>
+          <p class="k-lead">Of the 13 held out papers that ran, <strong>11 partly reproduced</strong> their published numbers (automatic check). None fully yet.</p>
           <div class="k-bar" role="img" aria-label="11 partial, 2 failed, 27 could not run">
             <span class="k-seg k-partial"></span><span class="k-seg k-failed"></span><span class="k-seg k-norun"></span>
           </div>
@@ -50,7 +49,7 @@
         </section>
       </div>
       <p>The Network Goods package was used while building the tool. It shows that the pipeline works on a real paper, but it does not measure accuracy on new papers.</p>
-      <p>A diagnosis of one held out batch (b3) found that most of its could not run cases were environment and installation failures, such as R packages that exist only on GitHub or need system libraries. One package did not ship its data, and two hit the script time limit. Labels are automatic.</p>
+      <p>27 more could not run, mostly because of setup problems (packages that would not install), not missing code. Fixing the runtime is the next step. A diagnosis of one held out batch (b3) found that only 1 of its 15 could not run packages clearly lacked data, and two hit the script time limit.</p>
       <p>The Lean result is a limitation. The hard part is turning economics prose into Lean statements that say what the paper says. Only 2 of the 195 claims got a faithful statement, and neither was proved.</p>
 
       <h2 id="try">How to try it</h2>
