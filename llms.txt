@@ -20,7 +20,7 @@ Aristotle and Polybius traced how constitutions decay and settled on the mixed r
 
 - [Rikuy](https://rikuy.rackebrandt.pe/) (Live, Open source): A LaTeX editor where you type straight onto the typeset page. TeX Live runs inside the browser, so there is nothing to install and no account. It works offline and opens and saves Word files. How an agent can use it: https://rikuy.rackebrandt.pe/llms.txt
 - Frontier (Coming soon): A research agent that works overnight and shows, as a map, how ideas in frontier research connect.
-- [Kanchay](https://rackebrandt.pe/kanchay/) (Research preview): Checks a paper's maths in Lean 4 and reruns its replication code to compare the regenerated numbers with the authors' outputs. It reports what matched, what failed and what could not run, with logs.
+- [Kanchay](https://rackebrandt.pe/kanchay/) (Research preview, Open source): Checks a paper's maths in Lean 4 and reruns its replication code to compare the regenerated numbers with the authors' outputs. It reports what matched, what failed and what could not run, with logs.
 
 ## Elsewhere
 

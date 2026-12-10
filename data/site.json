@@ -19,7 +19,7 @@
     {"name": "Rikuy", "text": "A LaTeX editor where you type straight onto the typeset page. TeX Live runs inside the browser, so there is nothing to install and no account. It works offline and opens and saves Word files.", "tags": ["Open source"], "status": "Live", "url": "https://rikuy.rackebrandt.pe/",
       "source": "https://github.com/pdfrackebrandt/rikuy", "agents": "https://rikuy.rackebrandt.pe/llms.txt", "path": "rikuy", "icon": "/assets/tools/rikuy.png"},
     {"name": "Frontier", "text": "A research agent that works overnight and shows, as a map, how ideas in frontier research connect.", "tags": [], "status": "Coming soon", "icon": "/assets/tools/frontier.png"},
-    {"name": "Kanchay", "text": "Checks a paper's maths in Lean 4 and reruns its replication code to compare the regenerated numbers with the authors' outputs. It reports what matched, what failed and what could not run, with logs.", "tags": [], "status": "Research preview", "url": "https://rackebrandt.pe/kanchay/", "icon": "/assets/tools/kanchay.png"}
+    {"name": "Kanchay", "text": "Checks a paper's maths in Lean 4 and reruns its replication code to compare the regenerated numbers with the authors' outputs. It reports what matched, what failed and what could not run, with logs.", "tags": ["Open source"], "status": "Research preview", "url": "https://rackebrandt.pe/kanchay/", "source": "https://github.com/pdfrackebrandt/kanchay", "icon": "/assets/tools/kanchay.png"}
   ],
   "list_collapsed": 10
 }
