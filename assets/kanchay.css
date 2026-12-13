@@ -35,8 +35,9 @@
 .k-what{margin:0;font-size:.875rem!important;line-height:1.6!important}
 .k-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;gap:2px;margin-top:2px}
 .k-seg{display:block;height:100%}
-.k-bar .k-partial{flex:11}.k-bar .k-failed{flex:2}.k-bar .k-norun{flex:27}
+.k-bar .k-partial{flex:4}.k-bar .k-unver{flex:10}.k-bar .k-failed{flex:3}.k-bar .k-norun{flex:23}
 .k-partial{background:var(--purple)}
+.k-unver{background:var(--purple);opacity:.45}
 .k-failed{background:var(--signal)}
 .k-norun{background:var(--rule)}
 .k-legend{list-style:none;padding:0!important;margin:0;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:4px 14px!important}
