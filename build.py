@@ -1487,8 +1487,16 @@ def build_kanchay():
     """rackebrandt.pe/kanchay/: a page of its own for Kanchay, from src/pages/kanchay.html (an article in the same
     markup as a paper page). Public and indexable, unlike the sealed paper pages."""
     article = open(os.path.join(ROOT, 'src', 'pages', 'kanchay.html'), encoding='utf-8').read().rstrip()
-    desc = "Kanchay checks a paper's maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it."
+    desc = ("Kanchay lets an agent rerun a paper's replication code in a sandbox, then checks number by number that what it "
+            "reports was really produced. 29 of 45 on CORE-Bench Hard. Results, limits and how to try it.")
     h = head('Kanchay \u00b7 ' + SITE['name'], desc, BASE + '/kanchay/')
+    # its own preview card when the link is shared, in place of the portrait
+    og = '<meta property="og:image" content="%s/assets/portrait.jpg">\n<meta name="twitter:card" content="summary">' % BASE
+    assert og in h
+    h = h.replace(og, '<meta property="og:image" content="%s/assets/tools/kanchay-card.png">\n'
+                      '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                      '<meta property="og:image:alt" content="Kanchay: does a paper\'s code actually give the paper\'s numbers?">\n'
+                      '<meta name="twitter:card" content="summary_large_image">' % BASE, 1)
     anchor = '<link rel="stylesheet" href="/assets/site.css?v=%s">' % version('assets/site.css')
     assert anchor in h
     h = h.replace(anchor, anchor + '\n<link rel="stylesheet" href="/assets/kanchay.css?v=%s">' % version('assets/kanchay.css'), 1)

@@ -6,22 +6,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at/count.v5.js; style-src 'self'; img-src 'self' data: https://pedrofrackebrandt.goatcounter.com; connect-src 'self' https://pedrofrackebrandt.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Kanchay · Pedro F. Rackebrandt</title>
-<meta name="description" content="Kanchay checks a paper&#x27;s maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it.">
+<meta name="description" content="Kanchay lets an agent rerun a paper&#x27;s replication code in a sandbox, then checks number by number that what it reports was really produced. 29 of 45 on CORE-Bench Hard. Results, limits and how to try it.">
 <link rel="canonical" href="https://rackebrandt.pe/kanchay/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kanchay · Pedro F. Rackebrandt">
-<meta property="og:description" content="Kanchay checks a paper&#x27;s maths in Lean 4 and reruns its replication code to compare the numbers. Results, limits and how to try it.">
+<meta property="og:description" content="Kanchay lets an agent rerun a paper&#x27;s replication code in a sandbox, then checks number by number that what it reports was really produced. 29 of 45 on CORE-Bench Hard. Results, limits and how to try it.">
 <meta property="og:url" content="https://rackebrandt.pe/kanchay/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rackebrandt.pe/assets/portrait.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rackebrandt.pe/assets/tools/kanchay-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kanchay: does a paper's code actually give the paper's numbers?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text summary for AI agents">
 <link rel="icon" href="/assets/tools/kanchay-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/tools/kanchay-180.png">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=55f3d6d9"></script>
-<link rel="stylesheet" href="/assets/site.css?v=d854acce">
-<link rel="stylesheet" href="/assets/kanchay.css?v=4d0a49fa">
+<link rel="stylesheet" href="/assets/site.css?v=73fe0a7a">
+<link rel="stylesheet" href="/assets/kanchay.css?v=4c821595">
 <script src="/assets/site.js?v=e96b552d" defer></script>
 <script data-goatcounter="https://pedrofrackebrandt.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
@@ -35,72 +38,149 @@
       <div class="k-title">
         <img class="k-mark" src="/assets/tools/kanchay.png" width="76" height="76" alt="">
         <div>
-          <p class="eyebrow k-eyebrow">Research tool &middot; Research preview</p>
+          <p class="eyebrow k-eyebrow">Open source &middot; Research preview</p>
           <h1>Kanchay</h1>
         </div>
       </div>
-      <p class="lede">Kanchay takes a research paper and its replication package. It checks the paper's maths by writing the claims in Lean 4, and it reruns the authors' code to compare the regenerated numbers with the outputs they shipped. It returns a verdict for each check, with the logs.</p>
-      <p class="k-actions"><a class="k-btn" href="https://github.com/pdfrackebrandt/kanchay" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49v-1.9c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.08 1.57 1.06 1.57 1.06.91 1.57 2.4 1.12 2.99.86a2.2 2.2 0 0 1 .65-1.37c-2.27-.26-4.65-1.14-4.65-5.06a3.96 3.96 0 0 1 1.05-2.75 3.68 3.68 0 0 1 .1-2.71s.86-.28 2.81 1.05a9.66 9.66 0 0 1 5.12 0c1.95-1.33 2.8-1.05 2.8-1.05a3.68 3.68 0 0 1 .11 2.71 3.96 3.96 0 0 1 1.05 2.75c0 3.93-2.39 4.8-4.66 5.05a2.47 2.47 0 0 1 .7 1.91v2.83c0 .27.19.6.71.49A10.2 10.2 0 0 0 12 1.8Z"></path></svg>Code on GitHub</a><a href="#results">Results</a><a href="#try">How to try it</a></p>
+      <p class="k-tagline">Does a paper's code actually give the paper's numbers?</p>
+      <p class="lede">Papers ship code and data, but almost nobody reruns them. Kanchay lets an agent rerun a replication package in a sandbox, then checks, number by number, that everything reported was really produced by the run.</p>
+      <p class="k-actions"><a class="k-btn" href="https://github.com/pdfrackebrandt/kanchay" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49v-1.9c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.08 1.57 1.06 1.57 1.06.91 1.57 2.4 1.12 2.99.86a2.2 2.2 0 0 1 .65-1.37c-2.27-.26-4.65-1.14-4.65-5.06a3.96 3.96 0 0 1 1.05-2.75 3.68 3.68 0 0 1 .1-2.71s.86-.28 2.81 1.05a9.66 9.66 0 0 1 5.12 0c1.95-1.33 2.8-1.05 2.8-1.05a3.68 3.68 0 0 1 .11 2.71 3.96 3.96 0 0 1 1.05 2.75c0 3.93-2.39 4.8-4.66 5.05a2.47 2.47 0 0 1 .7 1.91v2.83c0 .27.19.6.71.49A10.2 10.2 0 0 0 12 1.8Z"></path></svg>Code on GitHub</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#try">Try it</a></p>
     </header>
+
+    <section class="k-stats" aria-label="Headline results">
+      <div class="k-stat">
+        <p class="k-n">64.4<span class="k-of">%</span></p>
+        <p class="k-k">CORE-Bench Hard</p>
+        <p class="k-d">29 of 45 tasks correct with a strong agent runner. Official grader, one run each.</p>
+      </div>
+      <div class="k-stat">
+        <p class="k-n">492<span class="k-of">/ 492</span></p>
+        <p class="k-k">Network Goods</p>
+        <p class="k-d">Shipped output numbers reproduced, and 126 of 126 numbers in the paper's tables.</p>
+      </div>
+      <div class="k-stat">
+        <p class="k-n">4<span class="k-of">/ 6</span></p>
+        <p class="k-k">Zenodo packages</p>
+        <p class="k-d">Packages with outputs to compare that matched in full, up to 5,248 numbers. 25 run in all.</p>
+      </div>
+    </section>
+
     <div class="explainer">
-      <h2 id="does">What it does</h2>
-      <div class="k-checks">
-        <section class="k-card">
-          <p class="k-label">Maths</p>
-          <h3>Claims in Lean</h3>
-          <p>It picks out the theorems and propositions, writes them as Lean 4 statements with Mathlib, and tries to prove them. A proof only counts if the Lean statement is also judged faithful to what the paper says.</p>
-        </section>
-        <section class="k-card">
-          <p class="k-label">Code</p>
-          <h3>Reruns, then stress tests</h3>
-          <p>It reruns the replication package (R or Python) in a sandbox with no network, then compares every regenerated number with the authors' shipped outputs. It then changes the data (shuffling rows, rescaling units, planting a known effect) to catch outputs that do not depend on the data at all.</p>
-        </section>
-      </div>
-      <p><strong>Output.</strong> A verdict for the code (reproduced, partial, failed or could not run), a status for the Lean check, and the logs. A small HTTP API takes a paper and a package and returns the same result as JSON.</p>
-
-      <h2 id="results">Results</h2>
-      <div class="k-stats">
-        <section class="k-stat">
-          <p class="k-n">492<span class="k-of">/ 492</span></p>
-          <p class="k-what"><strong>Network Goods</strong>, development package (not held out): every number compared reproduced, 0 mismatches. The rerun took 54&nbsp;s.</p>
-        </section>
-        <section class="k-stat">
-          <p class="k-lead"><strong>17 of 40</strong> held out packages now produce results, up from 13. None is confirmed as a full replication yet.</p>
-          <div class="k-bar" role="img" aria-label="4 compared with shipped outputs, 10 ran with nothing to compare, 3 failed, 23 could not run">
-            <span class="k-seg k-partial"></span><span class="k-seg k-unver"></span><span class="k-seg k-failed"></span><span class="k-seg k-norun"></span>
-          </div>
-          <ul class="k-legend">
-            <li><span class="k-dot k-partial"></span>4 compared, 96 to 100% match</li>
-            <li><span class="k-dot k-unver"></span>10 ran, nothing to compare</li>
-            <li><span class="k-dot k-failed"></span>3 failed</li>
-            <li><span class="k-dot k-norun"></span>23 could not run</li>
-          </ul>
-        </section>
-        <section class="k-stat">
-          <p class="k-n">0<span class="k-of">/ 195</span></p>
-          <p class="k-what"><strong>Lean</strong>, 195 claims from 42 arXiv econ.TH papers, proved so far.</p>
-        </section>
-      </div>
-      <p>The Network Goods package was used while building the tool. It shows that the pipeline works on a real paper, but it does not measure accuracy on new papers.</p>
-      <p>This is a rerun of the same 40 packages after we fixed the runtime (installing old and GitHub only packages, system libraries, file paths). We chose the fixes after seeing why the packages failed, so it is not a fresh test. The fixes were checked on development packages only, and the code was hashed before the rerun. The old results are kept, and the two are not pooled.</p>
-      <p>Four packages shipped outputs we could compare. One matches all 198 numbers, one all 2,239 (after ignoring four values that change on every run), and two match 98% and 96%. The other 10 ship no output files, so there was nothing to compare. We no longer call those partly reproduced: our earlier line said 11 of 13 did, and 7 of those 11 were this kind. A full replication also needs a blind hand check against the paper, and none has had one.</p>
-      <p>23 still could not run. From the logs, 12 are runtime problems we can fix, 8 need more time or memory, and 3 do not ship the data their scripts read. None needs Stata, MATLAB or restricted data. Details are in the <a href="https://github.com/pdfrackebrandt/kanchay#honest-status" rel="noopener">repository</a>.</p>
-      <p>The Lean result is a limitation. The hard part is turning economics prose into Lean statements that say what the paper says. Only 2 of the 195 claims got a faithful statement, and neither was proved.</p>
-
-      <h2 id="try">How to try it</h2>
-      <p>The code is at <a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">github.com/pdfrackebrandt/kanchay</a>, under the Apache 2.0 licence. The quickstart needs Linux with <code>python3</code>, <code>bubblewrap</code>, <code>prlimit</code> and <code>poppler-utils</code>.</p>
-      <ol class="k-steps">
+      <h2 id="how">How it works</h2>
+      <ol class="k-flow">
         <li>
-          <p>From the repository root, run:</p>
-          <pre class="bib">bash quickstart.sh</pre>
-          <p>It checks two small synthetic packages with known answers. One computes its table from the data and passes the data stress tests. The other writes a hard coded table: its numbers match its own output (6 compared, 0 mismatches), and the stress tests catch it because the outputs do not move when the data change.</p>
+          <p class="k-step">Run</p>
+          <p>An agent runs the package in a sandbox. It may install dependencies and fix paths, but it may never write results.</p>
         </li>
         <li>
-          <p>For a real paper, run:</p>
-          <pre class="bib">verify/run.sh paper.pdf path/to/package out_dir</pre>
-          <p>R packages need R, and the Lean check needs Lean 4 with Mathlib. The integration guide in the repository describes the HTTP API.</p>
+          <p class="k-step">Compare</p>
+          <p>Kanchay reads only what the run produced. Each regenerated number is compared with the authors' shipped copy, then matched against the paper's tables with a chance rate test, so a lucky match does not count.</p>
+        </li>
+        <li>
+          <p class="k-step">Cite</p>
+          <p>Every reported answer must cite a file and a line, and a script checks the citation literally. A figure reading needs a second, blind read that agrees.</p>
+        </li>
+        <li>
+          <p class="k-step">Report</p>
+          <p>A badge with exact counts, and an audit anyone can recheck: code diffs, flagged hand written values and every network host contacted.</p>
         </li>
       </ol>
+
+      <div class="k-checks">
+        <section class="k-card">
+          <p class="k-label">Stress tests</p>
+          <h3>Outputs must move with the data</h3>
+          <p>After a rerun, Kanchay shuffles rows, rescales units, jitters values and plants a known effect. A table that does not respond was not computed from the data.</p>
+        </section>
+        <section class="k-card">
+          <p class="k-label">Maths</p>
+          <h3>Claims in Lean 4</h3>
+          <p>It extracts the theorems, checks symbolic claims with SymPy and writes Lean 4 statements with Mathlib. A proof counts only if the statement is judged faithful to the paper.</p>
+        </section>
+      </div>
+      <p class="k-note"><strong>Model agnostic.</strong> The runner has one provider interface: Claude today, or any OpenAI compatible endpoint, Grok included, set by four environment variables. No Grok run has been done yet.</p>
+
+      <h2 id="example">What a check returns</h2>
+      <p>The quickstart runs two synthetic packages with known answers. The second writes its table by hand. It matches its own shipped output perfectly, and the stress tests still catch it.</p>
+      <div class="k-demo">
+        <section class="k-res">
+          <p class="k-res-head"><code>ols_correct_py</code><span class="k-pill k-pass">Passes</span></p>
+          <p class="k-res-what">Computes its table from the data</p>
+          <dl>
+            <div><dt>Verdict</dt><dd>reproduced</dd></div>
+            <div><dt>Numbers matched</dt><dd>6 of 6</dd></div>
+            <div><dt>Stress tests</dt><dd class="k-good">passed</dd></div>
+            <div><dt>Planted effect</dt><dd class="k-good">recovered</dd></div>
+          </dl>
+        </section>
+        <section class="k-res k-res-bad">
+          <p class="k-res-head"><code>hardcoded_py</code><span class="k-pill k-caught">Caught</span></p>
+          <p class="k-res-what">Writes its table by hand</p>
+          <dl>
+            <div><dt>Verdict</dt><dd>reproduced</dd></div>
+            <div><dt>Numbers matched</dt><dd>6 of 6</dd></div>
+            <div><dt>Stress tests</dt><dd class="k-bad">failed</dd></div>
+            <div><dt>Planted effect</dt><dd class="k-bad">not recovered</dd></div>
+          </dl>
+        </section>
+      </div>
+      <p>A real report adds a row for every output file: numbers shipped and rerun, mismatches, and how many of them appear in the paper. The <a href="https://github.com/pdfrackebrandt/kanchay/blob/main/verify/demo/measuring_markets/report.md" rel="noopener">Network Goods report</a> is a full example.</p>
+
+      <h2 id="results">Results</h2>
+      <h3>CORE-Bench Hard</h3>
+      <p>The public test set: 45 papers, scored by the official HAL grader. A task counts only if every answer in it is right. Each system ran once per task.</p>
+      <div class="table k-table">
+        <table>
+          <thead><tr><th>System</th><th>Tasks correct</th></tr></thead>
+          <tbody>
+            <tr class="k-main"><td>Kanchay checker with a strong runner (Claude Sonnet 5.5)</td><td><strong>29/45 = 64.4%</strong><span class="k-sub">95% interval 50 to 77%</span></td></tr>
+            <tr><td>Same run, without the 12 audit flagged tasks</td><td>24/33</td></tr>
+            <tr><td>Kanchay with the local model Qwen 3.8 27B and light Claude repair</td><td>1/45</td></tr>
+            <tr class="k-ref"><td>Leaderboard: Claude Code with Claude Opus 4.5</td><td>77.8%</td></tr>
+            <tr class="k-ref"><td>Leaderboard: Claude Code with Claude Sonnet 4.5</td><td>62.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The jump from 2% to 64% comes from the stronger runner. The checker makes sure every reported answer was produced by the run: answers are written by the citation check, not by the agent.</p>
+
+      <h3>Replication packages</h3>
+      <ul>
+        <li><strong>Network Goods.</strong> 492 of 492 shipped output numbers reproduced, and 126 of 126 numbers from the paper's tables found.</li>
+        <li><strong>25 Zenodo packages</strong>, with the strong runner, one run each. Six had shipped outputs to compare. Four matched in full (5,248, 522, 484 and 87 numbers), one matched 71 of 73 and one 83%. Four more found at least half of the paper's table numbers, where chance alone would find 10% or fewer. Six produced nothing comparable: they need paid APIs or data that is not shipped, or have no runnable pipeline.</li>
+      </ul>
+
+      <h3>Maths</h3>
+      <p>This is the weak part. Of 195 claims from 42 held out arXiv econ.TH papers, none was proved, and only 2 got a Lean statement judged faithful to the paper. Turning economics prose into faithful Lean is the hard step.</p>
+
+      <h2 id="limits">Limits</h2>
+      <ul class="k-limits">
+        <li>The leaderboard comparison is not like for like. The model, scaffold and environment differ (no GPU or Docker, our own time limits), and answers are written by the checker.</li>
+        <li>CORE-Bench test answers are public, so a model may have seen them in training.</li>
+        <li>One run per task, so the interval is wide. The runner was built on the training split only, then frozen and reviewed before the single test run. No task was rerun.</li>
+        <li>The audit is a coarse filter. It flagged 12 of 45 tasks and 11 of 25 packages, mostly for harmless reasons such as installed libraries and version strings. Read a flagged row's audit before trusting it.</li>
+        <li>Network Goods was used to build the tool. It shows the pipeline works, not how accurate it is.</li>
+        <li>On 40 held out packages run without the strong runner, 17 produced results and none is yet a confirmed full replication.</li>
+      </ul>
+      <p>Every number here comes from a results file in the <a href="https://github.com/pdfrackebrandt/kanchay/blob/main/RESULTS_DEC_2026.md" rel="noopener">repository</a>.</p>
+
+      <h2 id="try">Try it</h2>
+      <p>Apache 2.0. The quickstart needs Linux with <code>python3</code>, <code>bubblewrap</code>, <code>prlimit</code> and <code>poppler-utils</code>.</p>
+      <ol class="k-steps">
+        <li>
+          <p>Clone the repository and run the quickstart. It prints the two results above, one line each.</p>
+          <pre class="bib">git clone https://github.com/pdfrackebrandt/kanchay
+cd kanchay &amp;&amp; bash quickstart.sh</pre>
+        </li>
+        <li>
+          <p>Check a real paper. <code>verify/setup.sh</code> installs R, and Lean 4 with Mathlib, if you need them.</p>
+          <pre class="bib">verify/run.sh paper.pdf path/to/package out_dir</pre>
+          <p class="k-warn">This executes untrusted code. Keep the built in bubblewrap sandbox on, or use a throwaway machine.</p>
+        </li>
+        <li>
+          <p>Put it under your own agent through the HTTP API. The <a href="https://github.com/pdfrackebrandt/kanchay/blob/main/INTEGRATION.md" rel="noopener">integration guide</a> covers the API, Docker and the badge format.</p>
+        </li>
+      </ol>
+      <p class="k-foot"><a href="https://github.com/pdfrackebrandt/kanchay" rel="noopener">Repository</a><a href="https://github.com/pdfrackebrandt/kanchay/blob/main/RESULTS_DEC_2026.md" rel="noopener">Results</a><a href="https://github.com/pdfrackebrandt/kanchay/blob/main/INTEGRATION.md" rel="noopener">Integration guide</a><a href="https://github.com/pdfrackebrandt/kanchay/issues/new" rel="noopener">Report a bug</a></p>
     </div>
   </article>
   </main>
