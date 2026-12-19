@@ -386,7 +386,7 @@ a.tool-fig:hover img{transform:scale(1.04)}
 
 /* the lock */
 .locked{position:relative}
-.lockbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(44px,9vw,84px) 0 clamp(56px,10vw,96px);animation:lock-in .5s .22s both}
+.lockbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(44px,9vw,84px) 0 max(clamp(56px,10vw,96px),45vh);animation:lock-in .5s .22s both}
 @keyframes lock-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .lock-icon{width:30px;height:38px;margin-bottom:2px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lock-body{fill:var(--paper)}
