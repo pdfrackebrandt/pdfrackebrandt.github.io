@@ -38,7 +38,7 @@
       hair.setAttribute('x1', x); hair.setAttribute('x2', x);
       dot.setAttribute('cx', x); dot.setAttribute('cy', y);
       var tag=label? label+' \u00b7 ':'';
-      read.textContent=tag+'N = '+fmtN(N)+'   hurdle = '+h.toFixed(2);
+      read.textContent=tag+'N = '+fmtN(N)+'   threshold = '+h.toFixed(2);
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function(btn){
       btn.addEventListener('click', function(){
