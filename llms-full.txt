@@ -24,9 +24,9 @@ All three are statistically significant in V-Dem data on nearly every country fr
 
 Pedro F. Rackebrandt, Sebastian Winzker, 2026. Article. Topic: Finance. Tags: Deflated Sharpe, Quantitative Finance. Page: https://rackebrandt.pe/papers/how-many-tests/
 
-Why does this matter? When you test thousands of trading rules, the best one will look good by chance. Cluster corrections that group similar rules can make noise look significant by undercounting the tests. A block bootstrap on the real grid keeps the correlations and shows the safer hurdle is the full nominal count.
+Why does this matter? When you test thousands of trading rules, the best one will look good by chance. The bar it must clear is the expected maximum Sharpe ratio under the null, and that bar depends on how many rules you count. Cluster corrections that group similar rules undercount them and make noise look significant. A block bootstrap on the real grid keeps the correlations and shows that the full nominal count gives the safer threshold.
 
-We resample the 2,825 moving average rules together. On the DAX the effective independent tests are about 1,400. Correlation spread evenly barely lowers that number; only rules bunched in blocks do. The best rule still fails the hurdle on the DAX.
+We resample the 2,825 moving average rules together. On the DAX the effective independent tests are about 1,400. Correlation spread evenly barely lowers that number; only rules bunched in blocks do. Counting every rule raises the Sharpe ratio a rule needs by a factor of 2.2, and the best DAX rule still falls short.
 
 ## Reversed by our own replication
 
