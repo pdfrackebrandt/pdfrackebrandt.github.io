@@ -20,7 +20,7 @@ C) A neighbour turning democratic pulls a new autocracy toward opening, unless i
 
 All three are statistically significant in V-Dem data on nearly every country from 1950 to 2019. Each pattern was known on its own, and so the model explains all three in one!
 
-## How many tests was it really?
+## The effective number of trials
 
 Pedro F. Rackebrandt, Sebastian Winzker, 2026. Article. Topic: Finance. Tags: Deflated Sharpe, Quantitative Finance. Page: https://rackebrandt.pe/papers/how-many-tests/
 
